@@ -25,7 +25,10 @@ IP cambie (DHCP), usando tres estrategias:
 """
 
 import os
+<<<<<<< HEAD
 import re
+=======
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 import random
 import socket
 import struct
@@ -35,18 +38,26 @@ import threading
 import time
 
 import modulos.config as _cfg
+<<<<<<< HEAD
 from modulos.network_core import _obtener_mac, _scan_rango, _detectar_red_local
+=======
+from modulos.network_core import _obtener_mac, _scan_rango
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 
 __all__ = [
     '_normalizar_mac', 'es_ip', 'es_mac', 'clasificar_objetivo',
     '_subred_local', '_buscar_ip_por_mac', '_buscar_ip_por_mac_cache',
     '_buscar_ip_por_mac_rapido', '_mdns_resolver',
     '_netbios_resolver', '_llmnr_resolver', '_resolver_hostname',
+<<<<<<< HEAD
     '_resolver_hostname_de_ip', '_resolver_objetivo', '_fabricante_mac',
     '_es_mac_aleatoria', '_decodificar_modelo_apple', '_consultar_mdns_servicios',
     '_evaluar_huella_dhcp', '_resolver_hostname_cascada', '_deducir_sistema_operativo',
     '_extraer_records_dns', '_resolver_snmp_sysname', '_es_hostname_valido',
     '_pista_os_por_hostname', '_pista_os_por_ssdp',
+=======
+    '_resolver_objetivo', '_fabricante_mac',
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 ]
 
 
@@ -54,7 +65,11 @@ __all__ = [
 # Prefijos MAC (3 bytes) → nombre del fabricante.
 # Se usa para mostrar información útil al usuario durante el escaneo.
 _OUI_TABLE = {
+<<<<<<< HEAD
     # Apple (iPhone, iPad, Mac, Apple Watch, Apple TV)
+=======
+    # Apple
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     "a4:c3:f0": "Apple", "3c:22:fb": "Apple", "00:cd:fe": "Apple",
     "f0:18:98": "Apple", "8c:85:90": "Apple", "dc:a9:04": "Apple",
     "f0:d4:f6": "Apple", "ac:bc:32": "Apple", "78:7b:8a": "Apple",
@@ -62,6 +77,7 @@ _OUI_TABLE = {
     "b0:34:95": "Apple", "28:6a:ba": "Apple", "e0:b5:2d": "Apple",
     "88:66:a5": "Apple", "6c:4d:73": "Apple", "f4:5c:89": "Apple",
     "38:f9:d3": "Apple", "c8:69:cd": "Apple", "7c:d1:c3": "Apple",
+<<<<<<< HEAD
     "f8:ff:c2": "Apple", "34:c0:59": "Apple", "bc:d1:1f": "Apple",
     "f0:99:bf": "Apple", "1c:1a:c0": "Apple", "30:9c:23": "Apple",
     "e4:9a:79": "Apple", "ac:de:48": "Apple", "04:48:9a": "Apple",
@@ -91,10 +107,14 @@ _OUI_TABLE = {
     "70:70:8b": "Lenovo", "00:21:cc": "Lenovo",
 
     # Samsung (Galaxy, Smart TV, Tablets)
+=======
+    # Samsung
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     "00:07:ab": "Samsung", "00:12:fb": "Samsung", "00:1d:25": "Samsung",
     "70:f9:27": "Samsung", "d8:57:ef": "Samsung", "8c:77:12": "Samsung",
     "50:01:bb": "Samsung", "a8:f2:74": "Samsung", "e4:7c:f9": "Samsung",
     "30:07:4d": "Samsung", "78:ab:bb": "Samsung", "5c:3c:27": "Samsung",
+<<<<<<< HEAD
     "f4:09:d8": "Samsung", "34:14:5f": "Samsung", "64:1c:ae": "Samsung",
     "a4:70:d6": "Samsung", "3c:bb:fd": "Samsung", "94:65:2d": "Samsung",
     "24:4b:fe": "Samsung", "50:77:05": "Samsung", "e8:50:8b": "Samsung",
@@ -244,10 +264,31 @@ _OUI_TABLE = {
     "00:19:70": "Router (Sagemcom)", "7c:03:4c": "Router (Sagemcom)", "e4:5d:51": "Router (Sagemcom)",
     "78:96:82": "Router (Mitrastar)", "cc:35:40": "Router (Mitrastar)", "e4:c3:2a": "Router (Mitrastar)",
     "00:1e:40": "Router (Askey)", "74:31:70": "Router (Askey)", "ec:22:80": "Router (Askey)",
+=======
+    # Xiaomi / Redmi
+    "28:6c:07": "Xiaomi", "64:cc:2e": "Xiaomi", "7c:1c:4e": "Xiaomi",
+    "9c:99:a0": "Xiaomi", "fc:64:ba": "Xiaomi", "34:ce:00": "Xiaomi",
+    # Huawei
+    "00:e0:fc": "Huawei", "48:46:fb": "Huawei", "70:72:3c": "Huawei",
+    "88:66:39": "Huawei", "c0:70:09": "Huawei", "24:09:95": "Huawei",
+    # Microsoft
+    "00:50:f2": "Microsoft", "28:18:78": "Microsoft",
+    "7c:1e:52": "Microsoft", "dc:b4:c4": "Microsoft",
+    # Intel (portátiles Windows comunes)
+    "00:1e:64": "Intel", "3c:97:0e": "Intel", "68:05:ca": "Intel",
+    "a0:36:9f": "Intel", "b4:d5:bd": "Intel", "48:a4:72": "Intel",
+    # Realtek (adaptadores USB Wi-Fi baratos)
+    "00:e0:4c": "Realtek", "52:54:00": "Realtek",
+    # TP-Link
+    "50:c7:bf": "TP-Link", "c0:25:e9": "TP-Link", "54:c8:0f": "TP-Link",
+    "18:a6:f7": "TP-Link", "60:32:b1": "TP-Link",
+    # Routers / ISP comunes
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     "00:1a:2b": "Router", "00:18:01": "Router",
 }
 
 
+<<<<<<< HEAD
 def _es_mac_aleatoria(mac):
     """Comprueba si una MAC es administrada localmente (aleatoria/privada).
     
@@ -270,11 +311,18 @@ def _fabricante_mac(mac):
 
     Si la dirección es una MAC aleatoria o privada, devuelve explícitamente:
     'MAC aleatoria (probable móvil/tablet)' para orientar al usuario.
+=======
+def _fabricante_mac(mac):
+    """Identifica el fabricante a partir del OUI (3 primeros bytes).
+
+    Devuelve el nombre del fabricante o 'Desconocido'.
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     """
     norm = _normalizar_mac(mac)
     if not norm:
         return "Desconocido"
     oui = norm[:8]  # "aa:bb:cc"
+<<<<<<< HEAD
     fab = _OUI_TABLE.get(oui)
     if fab:
         return fab
@@ -283,23 +331,34 @@ def _fabricante_mac(mac):
         return "MAC aleatoria (probable móvil/tablet)"
 
     return "Desconocido"
+=======
+    return _OUI_TABLE.get(oui, "Desconocido")
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 
 
 # ── Clasificación y normalización ─────────────────────────────────────
 def _normalizar_mac(texto):
     """Normaliza una MAC a formato aa:bb:cc:dd:ee:ff (minúsculas).
 
+<<<<<<< HEAD
     Acepta separadores ':', '-', formato Cisco 'aabb.ccdd.eeff' y formato plano de 12 hex.
+=======
+    Acepta separadores ':', '-' o '.' y también formato plano de 12 hex.
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     Devuelve None si no es una MAC válida.
     """
     if not texto:
         return None
+<<<<<<< HEAD
     t = str(texto).strip().lower()
     if "." in t and ":" not in t and "-" not in t:
         grupos = t.split(".")
         if len(grupos) == 3 and all(len(g) == 4 for g in grupos):
             t = "".join(grupos)
     t = t.replace("-", ":")
+=======
+    t = str(texto).strip().lower().replace("-", ":").replace(".", ":")
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     partes = t.split(":")
     if len(partes) == 1 and len(partes[0]) == 12:
         partes = [partes[0][i:i + 2] for i in range(0, 12, 2)]
@@ -339,6 +398,7 @@ def clasificar_objetivo(texto):
 
 
 def _subred_local():
+<<<<<<< HEAD
     """Rango CIDR de la subred local detectado dinámicamente."""
     try:
         info = _detectar_red_local()
@@ -346,6 +406,9 @@ def _subred_local():
             return info["rango"]
     except Exception:
         pass
+=======
+    """Rango CIDR de la subred local (a partir del gateway o IP local)."""
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     gw = _cfg.GATEWAY
     if gw and gw != "—":
         partes = str(gw).split(".")
@@ -469,6 +532,7 @@ _buscar_ip_por_mac_simple = _buscar_ip_por_mac  # alias interno
 
 # ── 2a: mDNS (Bonjour / Avahi) ──────────────────────────────────────
 def _extraer_registros_a(respuesta):
+<<<<<<< HEAD
     """Extrae las IPs (registros A) de una respuesta DNS cruda con comprobación estricta de límites."""
     ips = []
     try:
@@ -487,10 +551,26 @@ def _extraer_registros_a(respuesta):
                 ln = respuesta[o]
                 if ln & 0xC0 == 0xC0:
                     return o + 2 if o + 2 <= n_len else n_len
+=======
+    """Extrae las IPs (registros A) de una respuesta DNS cruda."""
+    ips = []
+    try:
+        qd = struct.unpack(">H", respuesta[4:6])[0]
+        an = struct.unpack(">H", respuesta[6:8])[0]
+        off = 12
+
+        def _saltar_nombre(o):
+            """Avanza sobre un nombre DNS (con compresión de punteros)."""
+            while o < len(respuesta):
+                ln = respuesta[o]
+                if ln & 0xC0 == 0xC0:          # puntero comprimido
+                    return o + 2
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
                 o += 1
                 if ln == 0:
                     return o
                 o += ln
+<<<<<<< HEAD
             return n_len
 
         for _ in range(min(qd, 32)):
@@ -508,12 +588,28 @@ def _extraer_registros_a(respuesta):
             rdata = respuesta[off + 10:off + 10 + rdlen]
             off += 10 + rdlen
             if rtype == 1 and rdlen == 4:
+=======
+            return o
+
+        for _ in range(qd):                   # sección de preguntas
+            off = _saltar_nombre(off) + 4
+        for _ in range(an):                   # sección de respuestas
+            off = _saltar_nombre(off)
+            if off + 10 > len(respuesta):
+                break
+            rtype = struct.unpack(">H", respuesta[off:off + 2])[0]
+            rdlen = struct.unpack(">H", respuesta[off + 8:off + 10])[0]
+            rdata = respuesta[off + 10:off + 10 + rdlen]
+            off += 10 + rdlen
+            if rtype == 1 and rdlen == 4:     # registro A
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
                 ips.append(".".join(str(b) for b in rdata))
     except Exception:
         pass
     return ips
 
 
+<<<<<<< HEAD
 def _encode_dns_qname(nombre: str) -> bytes | None:
     """Codifica un nombre DNS validando longitudes de etiqueta RFC (1..63)."""
     labels = []
@@ -529,6 +625,8 @@ def _encode_dns_qname(nombre: str) -> bytes | None:
     return b"".join(labels) + b"\x00"
 
 
+=======
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def _mdns_resolver(nombre, timeout=3):
     """Resuelve un hostname vía mDNS (multicast 224.0.0.251:5353).
 
@@ -541,6 +639,7 @@ def _mdns_resolver(nombre, timeout=3):
     if not nombre.endswith(".local"):
         nombre += ".local"
 
+<<<<<<< HEAD
     qname_bytes = _encode_dns_qname(nombre)
     if not qname_bytes:
         return None
@@ -576,6 +675,50 @@ def _mdns_resolver(nombre, timeout=3):
                     return ip
     except (socket.timeout, OSError):
         pass
+=======
+    tid = random.randint(0, 0xFFFF)
+    # mDNS estándar: flags 0x0000 (sin recursión), QU bit en clase
+    cabecera = struct.pack(">HHHHHH", tid, 0x0000, 1, 0, 0, 0)
+    etiquetas = b"".join(
+        bytes([len(l)]) + l.encode("ascii", "ignore")
+        for l in nombre.split(".")
+    )
+    # Clase 0x8001 = unicast-response + IN (QU query, más fiable)
+    consulta = cabecera + etiquetas + b"\x00" + struct.pack(">HH", 1, 0x8001)
+
+    sock = None
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 4)
+        # Unirse al grupo multicast para recibir respuestas
+        try:
+            mreq = struct.pack("4s4s",
+                               socket.inet_aton("224.0.0.251"),
+                               socket.inet_aton("0.0.0.0"))
+            sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, mreq)
+        except OSError:
+            pass  # No fatal si falla el join
+        sock.settimeout(timeout)
+        # Enviar 2 veces para mayor fiabilidad (mDNS puede perder paquetes)
+        sock.sendto(consulta, ("224.0.0.251", 5353))
+        time.sleep(0.1)
+        sock.sendto(consulta, ("224.0.0.251", 5353))
+        while True:
+            datos, _ = sock.recvfrom(4096)
+            if len(datos) < 12:
+                continue
+            for ip in _extraer_registros_a(datos):
+                return ip
+    except (socket.timeout, OSError):
+        pass
+    finally:
+        if sock:
+            try:
+                sock.close()
+            except OSError:
+                pass
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     return None
 
 
@@ -590,6 +733,7 @@ def _codificar_nombre_netbios(nombre):
 
 
 def _analizar_nbns(datos, tid):
+<<<<<<< HEAD
     """Parsea una respuesta NBNS de forma dinámica validando límites."""
     try:
         n_len = len(datos)
@@ -632,22 +776,55 @@ def _analizar_nbns(datos, tid):
         if ip_off + 4 > n_len:
             return None
         return ".".join(str(b) for b in datos[ip_off:ip_off + 4])
+=======
+    """Parsea una respuesta NBNS y extrae la IP del equipo (si la hay)."""
+    try:
+        if len(datos) < 61:
+            return None
+        if struct.unpack(">H", datos[:2])[0] != tid:
+            return None
+        if struct.unpack(">H", datos[6:8])[0] < 1:      # ANCOUNT
+            return None
+        # La respuesta empieza en 12 (cabecera) + 37 (pregunta NBNS)
+        if datos[49] == 0xC0:                            # nombre comprimido
+            rd = 61
+        else:                                            # nombre completo (33 B)
+            rd = 92
+        if len(datos) < rd + 4:
+            return None
+        if struct.unpack(">H", datos[rd - 2:rd])[0] != 4:  # RDLENGTH
+            return None
+        return ".".join(str(b) for b in datos[rd:rd + 4])
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     except Exception:
         return None
 
 
 def _netbios_resolver(nombre, timeout=3):
+<<<<<<< HEAD
     """Resuelve un hostname vía NetBIOS Name Service (broadcast UDP 137)."""
+=======
+    """Resuelve un hostname vía NetBIOS Name Service (broadcast UDP 137).
+
+    Es el método habitual de equipos Windows (ej. 'DESKTOP-PC').
+    Devuelve la IP o None.
+    """
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     nombre = (nombre or "").strip()
     if not nombre:
         return None
 
+<<<<<<< HEAD
+=======
+    # Quitar sufijo .local si viene
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     if nombre.lower().endswith(".local"):
         nombre = nombre[:-6]
 
     tid = random.randint(0, 0xFFFF)
     cabecera = struct.pack(">HHHHHH", tid, 0x0110, 1, 0, 0, 0)
     pregunta = (b"\x20" + _codificar_nombre_netbios(nombre).encode("ascii")
+<<<<<<< HEAD
                 + b"\x00" + struct.pack(">HH", 0x0020, 0x0001))
     paquete = cabecera + pregunta
 
@@ -667,11 +844,33 @@ def _netbios_resolver(nombre, timeout=3):
                     return ip
     except (socket.timeout, OSError):
         pass
+=======
+                + struct.pack(">HH", 0x0020, 0x0001))
+    paquete = cabecera + pregunta
+
+    sock = None
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        sock.settimeout(timeout)
+        sock.sendto(paquete, ("255.255.255.255", 137))
+        while True:
+            datos, _ = sock.recvfrom(2048)
+            ip = _analizar_nbns(datos, tid)
+            if ip:
+                return ip
+    except (socket.timeout, OSError):
+        pass
+    finally:
+        if sock:
+            sock.close()
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     return None
 
 
 # ── 2c: LLMNR — Link-Local Multicast Name Resolution ────────────────
 def _llmnr_resolver(nombre, timeout=3):
+<<<<<<< HEAD
     """Resuelve un hostname vía LLMNR (multicast 224.0.0.252:5355)."""
     nombre = (nombre or "").strip().strip(".")
     if not nombre:
@@ -708,18 +907,80 @@ def _llmnr_resolver(nombre, timeout=3):
                     return ip
     except (socket.timeout, OSError):
         pass
+=======
+    """Resuelve un hostname vía LLMNR (multicast 224.0.0.252:5355).
+
+    LLMNR es el protocolo de resolución de nombres usado por Windows
+    cuando DNS falla. Muchos equipos Windows responden a LLMNR incluso
+    si no responden a NetBIOS. Devuelve la IP o None.
+    """
+    nombre = (nombre or "").strip().strip(".")
+    if not nombre:
+        return None
+    # Quitar sufijo .local si viene
+    if nombre.lower().endswith(".local"):
+        nombre = nombre[:-6]
+
+    tid = random.randint(0, 0xFFFF)
+    # LLMNR: flags 0x0000, 1 pregunta, 0 respuestas
+    cabecera = struct.pack(">HHHHHH", tid, 0x0000, 1, 0, 0, 0)
+    etiquetas = b"".join(
+        bytes([len(l)]) + l.encode("ascii", "ignore")
+        for l in nombre.split(".")
+    )
+    # Tipo A (1), Clase IN (1)
+    consulta = cabecera + etiquetas + b"\x00" + struct.pack(">HH", 1, 1)
+
+    sock = None
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 1)
+        sock.settimeout(timeout)
+        sock.sendto(consulta, ("224.0.0.252", 5355))
+        while True:
+            datos, _ = sock.recvfrom(4096)
+            if len(datos) < 12:
+                continue
+            resp_tid = struct.unpack(">H", datos[:2])[0]
+            if resp_tid != tid:
+                continue
+            for ip in _extraer_registros_a(datos):
+                return ip
+    except (socket.timeout, OSError):
+        pass
+    finally:
+        if sock:
+            try:
+                sock.close()
+            except OSError:
+                pass
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     return None
 
 
 # ── Resolución concurrente de hostname ───────────────────────────────
 def _resolver_hostname(nombre, timeout=3):
+<<<<<<< HEAD
     """Resuelve un hostname por mDNS, NetBIOS y LLMNR en paralelo."""
+=======
+    """Resuelve un hostname por mDNS, NetBIOS y LLMNR en paralelo.
+
+    Lanza los tres protocolos en hilos concurrentes y devuelve el
+    primer resultado que llegue, sin esperar a que los demás terminen.
+    Esto reduce drásticamente el tiempo de resolución comparado con
+    intentar cada protocolo en serie.
+
+    Devuelve (ip, metodo) — ip es None si no se resolvió.
+    """
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     nombre = (nombre or "").strip().strip(".")
     if not nombre:
         return None, None
 
     base = nombre[:-6] if nombre.lower().endswith(".local") else nombre
 
+<<<<<<< HEAD
     resultado = {"ip": None, "metodo": None}
     res_lock = threading.Lock()
     encontrado = threading.Event()
@@ -736,6 +997,24 @@ def _resolver_hostname(nombre, timeout=3):
         except Exception:
             pass
 
+=======
+    # Resultado compartido entre hilos
+    resultado = {"ip": None, "metodo": None}
+    encontrado = threading.Event()
+
+    def _intentar(fn, args, metodo_nombre):
+        """Ejecuta un resolver y guarda el primer resultado."""
+        try:
+            ip = fn(*args)
+            if ip and not encontrado.is_set():
+                resultado["ip"] = ip
+                resultado["metodo"] = metodo_nombre
+                encontrado.set()
+        except Exception:
+            pass
+
+    # Lanzar los 3 protocolos en paralelo
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     hilos = [
         threading.Thread(target=_intentar,
                          args=(_mdns_resolver, (base, timeout), "mDNS"),
@@ -750,12 +1029,22 @@ def _resolver_hostname(nombre, timeout=3):
     for h in hilos:
         h.start()
 
+<<<<<<< HEAD
     encontrado.wait(timeout=timeout + 0.5)
 
     with res_lock:
         if resultado["ip"]:
             return resultado["ip"], resultado["metodo"]
 
+=======
+    # Esperar hasta que uno responda o todos expiren
+    encontrado.wait(timeout=timeout + 1)
+
+    if resultado["ip"]:
+        return resultado["ip"], resultado["metodo"]
+
+    # Último intento: mDNS con el nombre completo (por si tiene .local)
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     if base != nombre:
         ip = _mdns_resolver(nombre, timeout=2)
         if ip:
@@ -815,6 +1104,7 @@ def _resolver_objetivo(texto, rango=None, ultima_ip=None):
         "detalle": f"Hostname ({metodo or 'sin resolver'})",
         "fabricante": _fabricante_mac(mac) if mac else "—",
     }
+<<<<<<< HEAD
 
 
 def _extraer_records_dns(dns_pkt):
@@ -1586,3 +1876,5 @@ def _deducir_sistema_operativo(ip, mac=None, fab=None, ttl=None, puertos=None,
         return "Router", 60, "Rol Gateway"
 
     return "Desconocido", 0, ""
+=======
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe

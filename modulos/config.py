@@ -1,4 +1,5 @@
 """
+<<<<<<< HEAD
 Configuración global y variables de estado para PingSuelto
 """
 
@@ -7,14 +8,31 @@ import threading
 __all__ = [
     '_estado', '_dns_reglas', '_dns_reglas_lock', '_net_lock',
     'MAC', 'GATEWAY', 'IP_LOCAL', 'DIR_BASE',
+=======
+Configuración global y variables de estado para PhantomIntelligence_v5
+"""
+
+import os
+import time
+import threading
+import queue
+
+__all__ = [
+    '_estado', '_dns_reglas', 'MAC', 'GATEWAY', 'IP_LOCAL', 'DIR_BASE',
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
     'SCAPY_OK', 'COL', 'PHISHING_PAGE_HTML'
 ]
 
 # Estado global de hilos
+<<<<<<< HEAD
 _estado = {k: threading.Event() for k in ("arp", "stress", "ddos", "sniff", "dns", "alerta")}
 _dns_reglas: dict[str, str] = {}
 _dns_reglas_lock = threading.Lock()
 _net_lock = threading.Lock()
+=======
+_estado = {k: threading.Event() for k in ("arp", "ddos", "sniff", "dns", "alerta")}
+_dns_reglas: dict[str, str] = {}
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 
 # Variables globales de red
 MAC = None
@@ -25,6 +43,7 @@ DIR_BASE = None
 # Dependencias opcionales
 SCAPY_OK = False
 
+<<<<<<< HEAD
 # Colores para logs y terminales (Paleta moderna de alto contraste y nitidez)
 COL = {
     "ok":    "#34d399",   # verde esmeralda brillante
@@ -33,6 +52,15 @@ COL = {
     "info":  "#38bdf8",   # azul cyan eléctrico
     "pkt":   "#c084fc",   # violeta / lila moderno
     "dim":   "#64748b",   # gris pizarra sutil
+=======
+# Colores para logs
+COL = {
+    "ok":    "#69f0ae",   # verde
+    "warn":  "#ffca28",   # amarillo
+    "err":   "#ff5252",   # rojo
+    "info":  "#4fc3f7",   # azul claro
+    "pkt":   "#ce93d8",   # lila
+>>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 }
 
 # HTML para captura de credenciales
