@@ -1,0 +1,33 @@
+# ==============================================================================
+# PingSuelto — Dependencias del Proyecto
+# ==============================================================================
+# Instalar con:
+#   pip install -r requirements.txt
+#
+# Requisitos del Sistema:
+#   - Windows 10 / 11 (64-bit)
+#   - Python 3.10 o superior
+#   - Npcap (modo WinPcap compatible activado): https://npcap.com/#download
+#   - Privilegios de Administrador (para inyección de paquetes y registro Windows)
+# ==============================================================================
+
+# Interfaz Gráfica de Usuario (GUI moderna en modo oscuro)
+customtkinter>=5.2.0
+
+# Manipulación, inyección y captura de paquetes de red (Capa 2 / Capa 3)
+scapy>=2.5.0
+
+# Cliente HTTP para el Proxy Reverso Dinámico (CAPTURA) y pruebas de red
+requests>=2.28.0
+
+# Motor de procesamiento de imágenes para CustomTkinter
+Pillow>=9.0.0
+
+# Detección del tema nativo de Windows (Dark / Light mode)
+darkdetect>=0.8.0
+
+# ==============================================================================
+# NOTA SOBRE MÓDULOS DE LA LIBRERÍA ESTÁNDAR DE PYTHON (NO REQUIEREN INSTALACIÓN):
+#   - ipaddress, socket, struct, threading, subprocess, ctypes, winreg,
+#     json, random, time, queue, urllib, http.server, socketserver, etc.
+# ==============================================================================

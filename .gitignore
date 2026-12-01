@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.spec
+
+# Entorno virtual
+venv/
+.env/
+env/
+
+# Logs generados en tiempo de ejecución
+logs/
+*.log
+
+# Certificados SSL y respaldos locales generados en tiempo de ejecución
+data/cert.pem
+data/key.pem
+data/ghost_backup.json
+data/devices.json.bak
+
+# Cache de type-checkers
+.mypy_cache/
+.ruff_cache/
+.pytype/
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de notas personales (no requirements.txt ni useragents.txt)
+*.txt
+!requirements.txt
+!data/useragents.txt
+
+# Carpeta de pruebas / experimentos locales (no pertenece al repo)
+pruebas arp/
+pruebas*/
