@@ -1,9 +1,5 @@
 """
-<<<<<<< HEAD
 Utilidades del sistema - elevación de privilegios, registro de Windows y análisis de entorno
-=======
-Utilidades del sistema - elevación de privilegios y registro de Windows
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 """
 
 import os
@@ -13,15 +9,11 @@ import subprocess
 import threading
 import time
 import socket
-<<<<<<< HEAD
 import json
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 
 __all__ = [
     '_is_admin', '_auto_elevate', '_restart_admin', '_win_registry_set_hostname',
     '_win_registry_set_ttl', '_win_set_ip_forwarding', '_clean_network_traces', 'is_sandbox',
-<<<<<<< HEAD
     '_win_registry_get_hostname', '_win_registry_get_ttl', '_win_registry_delete_ttl',
     '_load_ghost_backup', '_save_ghost_backup', '_win_firewall_get_icmp_block',
     '_win_firewall_set_icmp_block', '_win_registry_get_llmnr_disabled',
@@ -34,25 +26,15 @@ _DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 _GHOST_BACKUP_PATH = os.path.join(_DATA_DIR, "ghost_backup.json")
 
 
-=======
-    '_win_registry_get_hostname', '_win_registry_get_ttl', '_win_registry_delete_ttl'
-]
-
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def _is_admin():
     """Verifica si el script se ejecuta con privilegios de administrador."""
     try:
         if os.name == 'nt':
-<<<<<<< HEAD
-=======
-            import ctypes
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
             return ctypes.windll.shell32.IsUserAnAdmin() != 0
         return os.getuid() == 0
     except Exception:
         return False
 
-<<<<<<< HEAD
 
 def _get_elevation_target():
     """Devuelve (ejecutable, nShowCmd) prefiriendo pythonw.exe en modo GUI para evitar consolas visibles."""
@@ -68,36 +50,25 @@ def _get_elevation_target():
     return sys.executable, 1
 
 
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def _auto_elevate():
     """Si no somos admin en Windows, intentamos re-lanzar con runas."""
     try:
         if os.name == 'nt' and not ctypes.windll.shell32.IsUserAnAdmin():
             script = os.path.abspath(sys.argv[0])
-<<<<<<< HEAD
             cwd = os.path.dirname(script) or os.getcwd()
             params = ' '.join(['-B', f'"{script}"'] + [f'"{a}"' for a in sys.argv[1:]])
             target_exe, show_cmd = _get_elevation_target()
             ret = ctypes.windll.shell32.ShellExecuteW(None, "runas", target_exe, params, cwd, show_cmd)
-=======
-            params = ' '.join([f'"{script}"'] + [f'"{a}"' for a in sys.argv[1:]])
-            ret = ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, params, os.getcwd(), 1)
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
             if ret > 32:  # Éxito: la nueva instancia elevada se ha lanzado
                 sys.exit(0)
     except Exception:
         pass  # Si falla, continuar sin admin
 
-<<<<<<< HEAD
 
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def _restart_admin():
     """Reinicia el programa con privilegios de administrador."""
     try:
         script = os.path.abspath(sys.argv[0])
-<<<<<<< HEAD
         cwd = os.path.dirname(script) or os.getcwd()
         params = ' '.join(['-B', f'"{script}"'] + [f'"{a}"' for a in sys.argv[1:]])
         target_exe, show_cmd = _get_elevation_target()
@@ -108,13 +79,6 @@ def _restart_admin():
 
 # ── Hostname y Registro ──────────────────────────────────────────────────────
 
-=======
-        params = ' '.join([f'"{script}"'] + [f'"{a}"' for a in sys.argv[1:]])
-        ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, params, os.getcwd(), 1)
-    except Exception as e:
-        raise Exception(f"No se pudo elevar privilegios: {e}")
-
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def _win_registry_set_hostname(hostname):
     """Cambia el hostname en el registro de Windows."""
     try:
@@ -130,10 +94,7 @@ def _win_registry_set_hostname(hostname):
     except Exception as e:
         raise Exception(f"Error en registro: {e}")
 
-<<<<<<< HEAD
 
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def _win_registry_get_hostname():
     """Obtiene el hostname original del registro de Windows."""
     try:
@@ -142,7 +103,6 @@ def _win_registry_get_hostname():
             val, _ = winreg.QueryValueEx(key, "Hostname")
             return val
     except Exception:
-<<<<<<< HEAD
         try:
             return socket.gethostname()
         except Exception:
@@ -150,9 +110,6 @@ def _win_registry_get_hostname():
 
 
 # ── TTL y Pila TCP/IP ────────────────────────────────────────────────────────
-=======
-        return None
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 
 def _win_registry_get_ttl():
     """Obtiene el TTL por defecto del registro (None si no existe)."""
@@ -164,10 +121,7 @@ def _win_registry_get_ttl():
     except Exception:
         return None
 
-<<<<<<< HEAD
 
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def _win_registry_delete_ttl():
     """Elimina la clave DefaultTTL para restaurar el comportamiento por defecto de Windows."""
     try:
@@ -178,10 +132,7 @@ def _win_registry_delete_ttl():
     except Exception:
         return False
 
-<<<<<<< HEAD
 
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def _win_registry_set_ttl(ttl=64):
     """Cambia el TTL por defecto en el registro de Windows."""
     try:
@@ -192,7 +143,6 @@ def _win_registry_set_ttl(ttl=64):
     except Exception as e:
         raise Exception(f"Error en registro: {e}")
 
-<<<<<<< HEAD
 
 def _win_registry_set_tcp_evasion(preset="linux"):
     """
@@ -239,8 +189,6 @@ def _win_registry_get_tcp_evasion():
     return res
 
 
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def _win_set_ip_forwarding(enable=True):
     """Activa/desactiva IP Forwarding en Windows."""
     try:
@@ -252,7 +200,6 @@ def _win_set_ip_forwarding(enable=True):
     except Exception:
         return False
 
-<<<<<<< HEAD
 
 # ── Persistencia y Respaldo de Ghost ─────────────────────────────────────────
 
@@ -550,39 +497,3 @@ def is_sandbox():
     """Detecta si el programa corre en una máquina virtual o sandbox (compatibilidad hacia atrás)."""
     diag = get_sandbox_diagnostics()
     return diag["is_sandbox"]
-=======
-def _clean_network_traces():
-    """Limpia rastros de red (DNS, ARP, NetBIOS)."""
-    try:
-        # Flush DNS
-        subprocess.run(["ipconfig", "/flushdns"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        
-        if _is_admin():
-            # Borrar tabla ARP
-            subprocess.run(["arp", "-d", "*"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            # Reiniciar NetBIOS
-            subprocess.run(["nbtstat", "-R"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            return True
-        return False
-    except Exception:
-        return False
-
-def is_sandbox():
-    """Detecta si el programa corre en una máquina virtual o sandbox."""
-    try:
-        # Procesos conocidos de VMs
-        vm_procs = ['vboxservice.exe', 'vboxtray.exe', 'vmtoolsd.exe', 'vmusrvc.exe']
-        tasklist_out = subprocess.check_output('tasklist', stderr=subprocess.DEVNULL, creationflags=0x08000000).decode('utf-8', 'ignore').lower()
-        if any(p in tasklist_out for p in vm_procs):
-            return True
-            
-        # OUI de adaptadores de red de VMs populares (ej: VirtualBox, VMWare)
-        mac_out = subprocess.check_output('getmac', stderr=subprocess.DEVNULL, creationflags=0x08000000).decode('utf-8', 'ignore').lower()
-        vm_ouis = ['08-00-27', '00-05-69', '00-0c-29', '00-50-56', '00-1c-42']
-        if any(oui in mac_out for oui in vm_ouis):
-            return True
-            
-        return False
-    except Exception:
-        return False
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe

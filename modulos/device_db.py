@@ -14,7 +14,6 @@ muestren su alias/nombre personalizado automáticamente.
 import os
 import json
 import time
-<<<<<<< HEAD
 import shutil
 import tempfile
 import threading
@@ -182,101 +181,10 @@ def guardar_dispositivo(mac, ip=None, os_name=None, hostname=None,
             fabricante=fabricante, rol=rol, alias=alias, notas=notas,
             os_conf=os_conf, os_source=os_source, hostname_source=hostname_source,
         )
-=======
-import threading
-
-# Ruta del archivo de base de datos (JSON para simplicidad y portabilidad)
-_DB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
-_DB_FILE = os.path.join(_DB_DIR, "devices.json")
-_lock = threading.Lock()
-
-
-def _load_db():
-    """Carga la base de datos desde disco. Devuelve dict {mac: {...}}."""
-    try:
-        if os.path.exists(_DB_FILE):
-            with open(_DB_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
-    except Exception:
-        pass
-    return {}
-
-
-def _save_db(db):
-    """Guarda la base de datos en disco."""
-    try:
-        os.makedirs(_DB_DIR, exist_ok=True)
-        with open(_DB_FILE, "w", encoding="utf-8") as f:
-            json.dump(db, f, ensure_ascii=False, indent=2)
-    except Exception:
-        pass
-
-
-def guardar_dispositivo(mac, ip=None, os_name=None, hostname=None,
-                        fabricante=None, rol=None, alias=None, notas=None):
-    """Guarda o actualiza un dispositivo en la base de datos.
-
-    Si el dispositivo ya existe (misma MAC), actualiza los campos
-    proporcionados y el timestamp de última vez visto.
-    Si es nuevo, crea la entrada completa.
-
-    Args:
-        mac: MAC del dispositivo (clave primaria).
-        ip: Última IP conocida.
-        os_name: Sistema operativo detectado.
-        hostname: Nombre de host resuelto.
-        fabricante: Fabricante del adaptador de red (OUI).
-        rol: Rol en la red (Gateway, Dispositivo, etc.).
-        alias: Nombre personalizado del usuario.
-        notas: Notas libres del usuario.
-    """
-    mac = (mac or "").strip().lower()
-    if not mac:
-        return
-
-    with _lock:
-        db = _load_db()
-        now = time.strftime("%Y-%m-%d %H:%M:%S")
-
-        if mac in db:
-            # Actualizar dispositivo existente
-            dev = db[mac]
-            if ip is not None:
-                dev["ip"] = ip
-            if os_name is not None:
-                dev["os"] = os_name
-            if hostname is not None:
-                dev["hostname"] = hostname
-            if fabricante is not None:
-                dev["fabricante"] = fabricante
-            if rol is not None:
-                dev["rol"] = rol
-            if alias is not None:
-                dev["alias"] = alias
-            if notas is not None:
-                dev["notas"] = notas
-            dev["last_seen"] = now
-        else:
-            # Nuevo dispositivo
-            db[mac] = {
-                "mac": mac,
-                "ip": ip or "",
-                "os": os_name or "",
-                "hostname": hostname or "",
-                "fabricante": fabricante or "",
-                "rol": rol or "",
-                "alias": alias or "",
-                "notas": notas or "",
-                "first_seen": now,
-                "last_seen": now,
-            }
-
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
         _save_db(db)
 
 
 def guardar_escaneo(results):
-<<<<<<< HEAD
     """Guarda todos los dispositivos de un escaneo en una única escritura atómica."""
     if not results:
         return
@@ -307,37 +215,10 @@ def obtener_dispositivo(mac):
     """Obtiene la información de un dispositivo por su MAC."""
     mac_key = _norm_mac_key(mac)
     if not mac_key:
-=======
-    """Guarda todos los dispositivos de un escaneo.
-
-    Args:
-        results: Lista de dicts con {ip, mac, os, hostname, rol, fabricante}.
-    """
-    for item in results:
-        guardar_dispositivo(
-            mac=item.get("mac", ""),
-            ip=item.get("ip"),
-            os_name=item.get("os"),
-            hostname=item.get("hostname"),
-            fabricante=item.get("fabricante"),
-            rol=item.get("rol"),
-        )
-
-
-def obtener_dispositivo(mac):
-    """Obtiene la información de un dispositivo por su MAC.
-
-    Returns:
-        Dict con toda la info del dispositivo, o None si no existe.
-    """
-    mac = (mac or "").strip().lower()
-    if not mac:
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
         return None
 
     with _lock:
         db = _load_db()
-<<<<<<< HEAD
         return db.get(mac_key)
 
 
@@ -359,9 +240,6 @@ def obtener_dispositivo_por_ip(ip):
         return None
     matches.sort(key=lambda d: d.get("last_seen", ""), reverse=True)
     return matches[0]
-=======
-        return db.get(mac)
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 
 
 def obtener_alias(mac):
@@ -394,14 +272,11 @@ def establecer_notas(mac, notas):
     guardar_dispositivo(mac, notas=notas)
 
 
-<<<<<<< HEAD
 def establecer_hostname(mac, hostname, source="Manual"):
     """Establece o actualiza el hostname de un dispositivo."""
     guardar_dispositivo(mac, hostname=hostname, hostname_source=source)
 
 
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 def obtener_todos():
     """Devuelve todos los dispositivos de la base de datos.
 
@@ -419,10 +294,7 @@ def enriquecer_resultados(results):
       - alias (si existe)
       - notas (si existen)
       - known (True si estaba en la BD)
-<<<<<<< HEAD
       - hostname y OS previos si no se detectaron en este escaneo
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 
     Args:
         results: Lista de dicts del escaneo.
@@ -434,17 +306,12 @@ def enriquecer_resultados(results):
         db = _load_db()
 
     for item in results:
-<<<<<<< HEAD
         mac = _norm_mac_key(item.get("mac", ""))
-=======
-        mac = (item.get("mac", "") or "").strip().lower()
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
         if mac and mac in db:
             dev = db[mac]
             item["alias"] = dev.get("alias", "")
             item["notas"] = dev.get("notas", "")
             item["known"] = True
-<<<<<<< HEAD
             if not item.get("hostname") or item.get("hostname") in ("Desconocido", "—", ""):
                 h_cand = dev.get("hostname", "")
                 if _es_hostname_valido(h_cand, item.get("ip")):
@@ -456,8 +323,6 @@ def enriquecer_resultados(results):
             if not item.get("os") or item.get("os") in ("Desconocido", "Móvil / Tablet"):
                 if dev.get("os") and dev.get("os") not in ("Desconocido", "Móvil / Tablet"):
                     item["os"] = dev.get("os")
-=======
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
         else:
             item.setdefault("alias", "")
             item.setdefault("notas", "")
@@ -468,7 +333,6 @@ def enriquecer_resultados(results):
 
 def eliminar_dispositivo(mac):
     """Elimina un dispositivo de la base de datos."""
-<<<<<<< HEAD
     mac_key = _norm_mac_key(mac)
     if not mac_key:
         return
@@ -480,14 +344,4 @@ def eliminar_dispositivo(mac):
             return
         if mac_key in db:
             del db[mac_key]
-=======
-    mac = (mac or "").strip().lower()
-    if not mac:
-        return
-
-    with _lock:
-        db = _load_db()
-        if mac in db:
-            del db[mac]
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
             _save_db(db)

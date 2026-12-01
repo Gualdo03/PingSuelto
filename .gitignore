@@ -19,17 +19,11 @@ env/
 logs/
 *.log
 
-<<<<<<< HEAD
 # Certificados SSL y respaldos locales generados en tiempo de ejecución
 data/cert.pem
 data/key.pem
 data/ghost_backup.json
 data/devices.json.bak
-=======
-# Certificados SSL (generados localmente)
-data/cert.pem
-data/key.pem
->>>>>>> dea7042ecbd12bc4a834de86457ffd46b262f3fe
 
 # Cache de type-checkers
 .mypy_cache/
